@@ -119,7 +119,12 @@ if st.button("🔍 Calcular mi riesgo de burnout", use_container_width=True, typ
     # Recomendaciones
     st.subheader("Recomendaciones personalizadas")
     for rec in recomendaciones:
-        st.info(rec) if color == "success" else st.warning(rec) if color == "warning" else st.error(rec)
+        if color == "success":
+            st.success(rec)
+        elif color == "warning":
+            st.warning(rec)
+        else:
+            st.error(rec)
 
     st.divider()
     st.caption("Modelo entrenado con Employee Burnout Analysis (Wipro) · Variables: Mental Fatigue Score, Resource Allocation, Designation, WFH, Company Type, Gender")
